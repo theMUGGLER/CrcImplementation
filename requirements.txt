@@ -1,0 +1,93 @@
+# Requirements and Setup Guide
+
+1. Prerequisites
+   • **Python 3.7+** installed on your system
+   • A command-line terminal (bash, PowerShell, etc.)
+
+2. Project Files
+
+   
+   client.py
+   server.py
+   crcutil.py
+   index.html
+   requirements.txt
+   README.md
+   
+
+3. Create and Activate a Virtual Environment
+
+   
+   # macOS / Linux
+   python3 -m venv venv
+   source venv/bin/activate
+
+   # Windows (PowerShell)
+   python -m venv venv
+   venv\Scripts\Activate.ps1
+   
+
+4. Install Flask (and other dependencies)
+
+   
+   pip install flask
+   #—or, if you prefer using requirements.txt—
+   pip install -r requirements.txt
+   
+
+5. Start the CRC Server (socket listener)
+
+   
+   # In terminal #1, from the project root:
+   python server.py
+   
+
+   You should see:
+
+   
+   Server listening on localhost:65432...
+   
+
+6. Start the Web Client (Flask app)
+
+   
+   # In terminal #2, from the same folder:
+   python client.py
+   
+
+   By default it serves at:
+   `http://localhost:5000`
+
+7. Use the Demo
+
+   1. Open your browser to **[http://localhost:5000](http://localhost:5000)**
+   2. In **Text Input**, type any message (e.g. `hello world`)
+   3. Choose mode:
+
+      * Single Segment** – one CRC over the entire binary string
+      * Chunk (32-bit)** – split into 32-bit pieces and compute CRC per chunk
+   4. Click **Compute CRC**
+
+      * The page will render one or more “Segment” blocks, each with:
+
+        * Data: binary string (editable)
+        * CRC: 8-bit checksum (editable)
+   5. (Optional) Modify any Data or CRC box to simulate errors
+   6. Click: Send to Server
+
+      * An alert confirms “Status: sent”
+      * In server.py’s terminal you’ll see:
+
+        * Received: full concatenated binary
+        * Error detected (if any chunks mismatch)
+        * Reconstructed Text: the decoded message
+
+8. Troubleshooting
+
+   * Ensure no other service is using ports 5000 or 65432
+   * Confirm both `server.py` and `client.py` are running in the same virtualenv
+   * If you modify ports in code, update URLs/addresses accordingly
+
+---
+
+
